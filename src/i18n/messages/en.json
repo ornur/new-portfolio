@@ -1,43 +1,10 @@
 {
   "Home": {
     "name": "I'm Nurdaulet",
-    "profession": "Software Engineer",
+    "profession": "AI Developer",
     "seo": {
-      "title": "Nurdaulet Orynbassarov | Middle Frontend Developer",
-      "description": "Nurdaulet Orynbassarov, also searched as Nurdaulet Orynbasarov, is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications."
-    }
-  },
-  "About": {
-    "data": {
-      "2004": {
-        "date": "2004",
-        "desc": "I was born 1 of January 2004 in Kentau, Kazakhstan. I knew I am connected with engineering and technology things, but I don't expect choice of my future profession will be related to software development.",
-        "title": "The Beginning"
-      },
-      "2016": {
-        "date": "2016",
-        "desc": "In 2016 I entered Nazarbayev Intellectual School in Shymkent. It was a great experience for me, because I had an opportunity to learn programming and other technical subjects.",
-        "title": "School - NIS"
-      },
-      "2022": {
-        "date": "2022",
-        "desc": "In 2022 I entered Astana IT University. I chose Software Engineering as my major, because I wanted to learn more about software development and become a developer.",
-        "title": "University - AITU"
-      },
-      "2023": {
-        "date": "2023",
-        "desc": "After internship at outsourcing company, I got an offer to work as a frontend developer at ZIZ INC. I worked on various projects, including e-commerce and corporate websites. Of course, working with other developers and learning from them was a great experience for me",
-        "title": "First Career Step - ZIZ INC."
-      },
-      "Today": {
-        "date": "Today",
-        "desc": "I am currently working as a middle frontend developer at LLP Digital Bridge, where I continue to grow my skills and contribute to exciting projects.",
-        "title": "Now - LLP Digital Bridge"
-      }
-    },
-    "seo": {
-      "title": "About - Nurdaulet Orynbassarov",
-      "description": "Learn more about Nurdaulet Orynbassarov — a frontend developer."
+      "title": "Nurdaulet Orynbassarov | AI Developer",
+      "description": "Nurdaulet Orynbassarov, also searched as Nurdaulet Orynbasarov, is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript."
     }
   },
   "TechStack": {
@@ -52,10 +19,14 @@
       "digital_bridge": {
         "company": "LLP Digital Bridge",
         "location": "Astana, Kazakhstan",
-        "role": "Middle Frontend Developer",
+        "role": "AI Developer",
         "period": "Sep 2025 - Present",
         "highlights": {
           "0": {
+            "name": "AI-Assisted Development",
+            "summary": "Coding and developing new projects with AI tools such as Claude. I work the same way on side projects, like the ones on the Projects page."
+          },
+          "1": {
             "name": "School Nutrition Control System",
             "summary": "Developing a state-mandated food control system using React.js, Vite, and TanStack Router. Currently utilizing Zod for schema validation and React Query for robust server-state management."
           }
@@ -88,11 +59,12 @@
     "seo": {
       "title": "Projects - Nurdaulet Orynbassarov",
       "description": "Explore the software projects that Nurdaulet Orynbassarov has worked on."
-    }
+    },
+    "next": "Next projects",
+    "previous": "Previous projects"
   },
   "Nav": {
     "home": "Home",
-    "about": "About",
     "techStack": "Tech Stack",
     "experience": "Experience",
     "projects": "Projects",

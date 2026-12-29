@@ -2,31 +2,29 @@ import type { Variants } from "motion/react";
 
 import * as motion from "motion/react-m";
 
-import { useIsMobile } from "@/hooks/useIsMobile";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 
 const TEXT = "SCROLL DOWN • SCROLL DOWN • ";
 
 export function ScrollDownText() {
-  const { isMobile } = useIsMobile();
+  const isMobile = useIsMobile();
   const letters = TEXT.split("");
   const totalLetters = letters.length;
 
   const containerVariants: Variants = {
     visible: {
-      animationDelay: 5000,
       opacity: 1,
       rotate: 360,
       transition: {
         bounce: 0,
-        delay: 2, // Wait 4 seconds for the rotation
-        delayChildren: 2, // Start animating children after 4 seconds
+        delay: 2,
+        delayChildren: 2,
         duration: 6,
         ease: "linear",
         repeat: Infinity,
         staggerChildren: 0.03,
         type: "spring",
       },
-      transitionDelay: 5000,
     },
   };
 
@@ -72,7 +70,6 @@ export function ScrollDownText() {
             {letter}
           </motion.span>
         ))}
-        <span className="sr-only">{TEXT}</span>
       </motion.div>
     </div>
   );

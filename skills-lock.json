@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
+    "react-bits": {
+      "commit": "7b3b7c299dcb84a213443be19245cbdf9df617a4",
+      "computedHash": "f5f636c3d819e80206837c3e55ba1a26c52fd6455c2fc738f4d464290c9edb49",
+      "skillPath": "skills/react-bits/SKILL.md",
+      "source": "DavidHDev/react-bits",
+      "sourceType": "github"
+    },
     "web-haptics": {
-      "source": "lochie/web-haptics",
-      "sourceType": "github",
+      "computedHash": "eb824d6262dde0264680c8796ffcd651ce065ab3f1e0d1fb12bbd7171ab3ccfb",
       "skillPath": "SKILL.md",
-      "computedHash": "eb824d6262dde0264680c8796ffcd651ce065ab3f1e0d1fb12bbd7171ab3ccfb"
+      "source": "lochie/web-haptics",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

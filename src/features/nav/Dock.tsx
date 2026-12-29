@@ -1,256 +1,162 @@
-"use client";
-
 import {
   AnimatePresence,
-  MotionValue,
+  type MotionValue,
   type SpringOptions,
   useMotionValue,
   useSpring,
   useTransform,
 } from "motion/react";
 import * as motion from "motion/react-m";
-import {
-  Children,
-  cloneElement,
-  createContext,
-  use,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { useWebHaptics } from "web-haptics/react";
+import { createContext, use, useMemo, useRef, useState } from "react";
 
-import { useIsMobile } from "@/hooks/useIsMobile";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
-const DOCK_HEIGHT = 128;
-const DEFAULT_MAGNIFICATION = 80;
-const DEFAULT_DISTANCE = 150;
-const DEFAULT_PANEL_HEIGHT = 64;
+const ITEM_SIZE = 40;
+const MAGNIFIED_SIZE = 80;
+const MAGNIFY_DISTANCE = 150;
+const PANEL_HEIGHT = 64;
+const EXPANDED_HEIGHT = 128;
+const SPRING: SpringOptions = { damping: 12, mass: 0.1, stiffness: 150 };
 
-type DocContextType = {
-  distance: number;
-  magnification: number;
-  mouseX: MotionValue;
-  spring: SpringOptions;
-};
+interface DockItemContextValue {
+  isLabelVisible: boolean;
+  width: MotionValue<number>;
+}
 
-type DockIconProps = {
+interface DockPartProps {
   children: React.ReactNode;
   className?: string;
-};
+}
 
-type DockItemProps = {
-  children: React.ReactNode;
-  className?: string;
-  disabled?: boolean;
-  onClick?: () => void;
-};
+const DockContext = createContext<MotionValue<number> | null>(null);
+const DockItemContext = createContext<DockItemContextValue | null>(null);
 
-type DockLabelProps = {
-  children: React.ReactNode;
-  className?: string;
-};
-
-type DockProps = {
-  children: React.ReactNode;
-  className?: string;
-  distance?: number;
-  magnification?: number;
-  panelHeight?: number;
-  spring?: SpringOptions;
-  style?: React.CSSProperties;
-};
-
-type DockProviderProps = {
-  children: React.ReactNode;
-  value: DocContextType;
-};
-
-const DockContext = createContext<DocContextType | undefined>(undefined);
-
-function Dock({
-  children,
-  className,
-  distance = DEFAULT_DISTANCE,
-  magnification = DEFAULT_MAGNIFICATION,
-  panelHeight = DEFAULT_PANEL_HEIGHT,
-  spring = { damping: 12, mass: 0.1, stiffness: 150 },
-  style,
-}: DockProps) {
+export function Dock({ children, className }: DockPartProps) {
   const mouseX = useMotionValue(Infinity);
   const isHovered = useMotionValue(0);
-
-  const maxHeight = useMemo(() => {
-    return Math.max(DOCK_HEIGHT, magnification + magnification / 2 + 4);
-  }, [magnification]);
-
-  const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
-  const height = useSpring(heightRow, spring);
+  const height = useSpring(
+    useTransform(isHovered, [0, 1], [PANEL_HEIGHT, EXPANDED_HEIGHT]),
+    SPRING,
+  );
 
   return (
     <motion.div
-      className={cn("mx-2 flex max-w-full items-end overflow-x-auto")}
-      style={{
-        height: height,
-        scrollbarWidth: "none",
-      }}
+      className="mx-2 flex max-w-full items-end overflow-x-auto"
+      style={{ height }}
     >
-      <motion.div
-        aria-label="Application dock"
-        className={cn(
-          "mx-auto flex w-fit gap-4 rounded-2xl bg-gray-50 px-4 dark:bg-neutral-900",
-          className,
-        )}
+      <div
+        className={cn("mx-auto flex w-fit gap-4 rounded-2xl px-4", className)}
         onMouseLeave={() => {
           isHovered.set(0);
           mouseX.set(Infinity);
         }}
-        onMouseMove={({ pageX }) => {
+        onMouseMove={({ clientX }) => {
           isHovered.set(1);
-          mouseX.set(pageX);
+          mouseX.set(clientX);
         }}
-        role="toolbar"
-        style={{ height: panelHeight, ...style }}
+        style={{ height: PANEL_HEIGHT }}
       >
-        <DockProvider value={{ distance, magnification, mouseX, spring }}>
-          {children}
-        </DockProvider>
-      </motion.div>
+        <DockContext value={mouseX}>{children}</DockContext>
+      </div>
     </motion.div>
   );
 }
 
-function DockIcon({ children, className, ...rest }: DockIconProps) {
-  const restProps = rest as Record<string, unknown>;
-  const width = restProps["width"] as MotionValue<number>;
-
-  const widthTransform = useTransform(width, (val) => val / 2);
+export function DockIcon({ children, className }: DockPartProps) {
+  const { width } = useDockItem();
+  const iconWidth = useTransform(width, (value) => value / 2);
 
   return (
-    <motion.div
+    <motion.span
+      aria-hidden
       className={cn("flex items-center justify-center", className)}
-      style={{ width: widthTransform }}
+      style={{ width: iconWidth }}
     >
       {children}
-    </motion.div>
+    </motion.span>
   );
 }
 
-function DockItem({
-  children,
-  className,
-  disabled,
-  onClick,
-  ...rest
-}: DockItemProps) {
+/**
+ * Handles magnification and the tooltip. The link or button inside it is the
+ * actual control; its focus events bubble up to here.
+ */
+export function DockItem({ children, className }: DockPartProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const { isMobile } = useIsMobile();
-  const { isSupported, trigger } = useWebHaptics();
-  const { distance, magnification, mouseX, spring } = useDock();
+  const isMobile = useIsMobile();
+  const mouseX = useDock();
+  const [isLabelVisible, setIsLabelVisible] = useState(false);
 
-  const isHovered = useMotionValue(0);
-
-  const mouseDistance = useTransform(mouseX, (val) => {
-    const domRect = ref.current?.getBoundingClientRect() ?? { width: 0, x: 0 };
-    return val - domRect.x - domRect.width / 2;
+  const mouseDistance = useTransform(mouseX, (value) => {
+    const rect = ref.current?.getBoundingClientRect() ?? { width: 0, x: 0 };
+    return value - rect.x - rect.width / 2;
   });
-
-  const widthTransform = useTransform(
-    mouseDistance,
-    [-distance, 0, distance],
-    [40, magnification, 40],
+  const animatedWidth = useSpring(
+    useTransform(
+      mouseDistance,
+      [-MAGNIFY_DISTANCE, 0, MAGNIFY_DISTANCE],
+      [ITEM_SIZE, MAGNIFIED_SIZE, ITEM_SIZE],
+    ),
+    SPRING,
   );
-
-  const animatedWidth = useSpring(widthTransform, spring);
-  const staticWidth = useMotionValue(40);
+  const staticWidth = useMotionValue(ITEM_SIZE);
   const width = isMobile ? staticWidth : animatedWidth;
 
-  const handleClick = () => {
-    if (disabled) return;
-    if (isSupported) void trigger("selection");
-    onClick?.();
-  };
+  const context = useMemo(
+    () => ({ isLabelVisible: isLabelVisible && !isMobile, width }),
+    [isLabelVisible, isMobile, width],
+  );
 
   return (
-    <motion.div
-      aria-haspopup="true"
-      className={cn(
-        "relative inline-flex items-center justify-center",
-        className,
-      )}
-      onBlur={() => isHovered.set(0)}
-      onClick={handleClick}
-      onFocus={isMobile ? undefined : () => isHovered.set(1)}
-      onHoverEnd={isMobile ? undefined : () => isHovered.set(0)}
-      onHoverStart={isMobile ? undefined : () => isHovered.set(1)}
-      onTouchEnd={() => ref.current?.blur()}
-      ref={ref}
-      role="button"
-      style={{ width }}
-      tabIndex={0}
-      title={disabled ? "Disabled" : ""}
-      {...rest}
-    >
-      {Children.map(children, (child) =>
-        cloneElement(
-          child as React.ReactElement<{
-            isHovered: MotionValue<number>;
-            width: MotionValue<number>;
-          }>,
-          { isHovered, width },
-        ),
-      )}
-    </motion.div>
+    <DockItemContext value={context}>
+      <motion.div
+        className={cn("relative aspect-square rounded-full", className)}
+        onBlur={() => setIsLabelVisible(false)}
+        onFocus={(event) =>
+          setIsLabelVisible(event.target.matches(":focus-visible"))
+        }
+        onHoverEnd={() => setIsLabelVisible(false)}
+        onHoverStart={() => setIsLabelVisible(true)}
+        ref={ref}
+        style={{ width }}
+      >
+        {children}
+      </motion.div>
+    </DockItemContext>
   );
 }
 
-function DockLabel({ children, className, ...rest }: DockLabelProps) {
-  const restProps = rest as Record<string, unknown>;
-  const isHovered = restProps["isHovered"] as MotionValue<number>;
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const unsubscribe = isHovered.on("change", (latest) => {
-      setIsVisible(latest === 1);
-    });
-
-    return () => unsubscribe();
-  }, [isHovered]);
+export function DockLabel({ children }: Pick<DockPartProps, "children">) {
+  const { isLabelVisible } = useDockItem();
 
   return (
     <AnimatePresence>
-      {isVisible && (
-        <motion.div
+      {isLabelVisible && (
+        <motion.span
           animate={{ opacity: 1, y: -10 }}
-          className={cn(
-            "absolute -top-6 left-1/2 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white",
-            className,
-          )}
+          aria-hidden
+          className="pointer-events-none absolute -top-6 left-1/2 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white"
           exit={{ opacity: 0, y: 0 }}
           initial={{ opacity: 0, y: 0 }}
-          role="tooltip"
           style={{ x: "-50%" }}
           transition={{ duration: 0.2 }}
         >
           {children}
-        </motion.div>
+        </motion.span>
       )}
     </AnimatePresence>
   );
 }
 
-function DockProvider({ children, value }: DockProviderProps) {
-  return <DockContext.Provider value={value}>{children}</DockContext.Provider>;
-}
-
 function useDock() {
   const context = use(DockContext);
-  if (!context) {
-    throw new Error("useDock must be used within an DockProvider");
-  }
+  if (!context) throw new Error("DockItem must be used within a Dock");
   return context;
 }
 
-export { Dock, DockIcon, DockItem, DockLabel };
+function useDockItem() {
+  const context = use(DockItemContext);
+  if (!context) throw new Error("Dock parts must be used within a DockItem");
+  return context;
+}

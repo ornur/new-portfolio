@@ -196,7 +196,6 @@ function CarouselNext({
       {...props}
     >
       <ChevronRight />
-      <span className="sr-only">Next slide</span>
     </Button>
   );
 }
@@ -226,7 +225,6 @@ function CarouselPrevious({
       {...props}
     >
       <ChevronLeft />
-      <span className="sr-only">Previous slide</span>
     </Button>
   );
 }

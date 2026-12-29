@@ -48,6 +48,8 @@ const NAME_VARIANTS = [
 ];
 
 const PROFILE_SKILLS = [
+  "AI Development",
+  "Claude",
   "Frontend Development",
   "React",
   "Next.js",
@@ -62,20 +64,20 @@ const PROFILE_SKILLS = [
 const PROFILE_SCHEMA_BY_LOCALE = {
   en: buildProfileSchema({
     description:
-      "Nurdaulet Orynbassarov is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications.",
-    jobTitle: "Middle Frontend Developer",
+      "Nurdaulet Orynbassarov is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript.",
+    jobTitle: "AI Developer",
     name: "Nurdaulet Orynbassarov",
   }),
   kk: buildProfileSchema({
     description:
-      "Нұрдәулет Орынбасаров - Астана, Қазақстандағы frontend әзірлеушісі. React және TypeScript жобалары, дағдылары және тәжірибесі.",
-    jobTitle: "Frontend әзірлеушісі",
+      "Нұрдәулет Орынбасаров - Астана, Қазақстандағы AI әзірлеуші. React және TypeScript жобалары, дағдылары және тәжірибесі.",
+    jobTitle: "AI әзірлеуші",
     name: "Нұрдәулет Орынбасаров",
   }),
   ru: buildProfileSchema({
     description:
-      "Нурдаулет Орынбасаров - frontend разработчик из Астаны, Казахстан. Портфолио Нурдаулета Орынбасарова с проектами, навыками и опытом разработки на React и TypeScript.",
-    jobTitle: "Frontend разработчик",
+      "Нурдаулет Орынбасаров - AI-разработчик из Астаны, Казахстан. Портфолио Нурдаулета Орынбасарова с проектами, навыками и опытом разработки на React и TypeScript.",
+    jobTitle: "AI-разработчик",
     name: "Нурдаулет Орынбасаров",
   }),
 };
@@ -88,11 +90,11 @@ const PAGES = [
     translations: {
       en: {
         description:
-          "Nurdaulet Orynbassarov, also searched as Nurdaulet Orynbasarov, is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications.",
+          "Nurdaulet Orynbassarov, also searched as Nurdaulet Orynbasarov, is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript.",
         fallback: {
           heading: "Nurdaulet Orynbassarov",
           intro:
-            "Middle Frontend Developer based in Astana, Kazakhstan. I build polished web applications with React, TypeScript, Next.js, TanStack, Tailwind CSS, and Vite.",
+            "AI Developer based in Astana, Kazakhstan. I build polished web applications with React, TypeScript, Next.js, TanStack, Tailwind CSS, and Vite.",
           links: [
             ["GitHub", PROFILE_LINKS.github],
             ["LinkedIn", PROFILE_LINKS.linkedin],
@@ -114,21 +116,21 @@ const PAGES = [
             {
               heading: "Current Role",
               items: [
-                "Middle Frontend Developer at LLP Digital Bridge",
+                "AI Developer at LLP Digital Bridge",
                 "Software Engineering alumnus of Astana IT University",
               ],
             },
           ],
         },
-        title: "Nurdaulet Orynbassarov | Middle Frontend Developer",
+        title: "Nurdaulet Orynbassarov | AI Developer",
       },
       kk: {
         description:
-          "Нұрдәулет Орынбасаров - Астана, Қазақстандағы frontend әзірлеушісі. React және TypeScript жобалары, дағдылары және тәжірибесі.",
+          "Нұрдәулет Орынбасаров - Астана, Қазақстандағы AI әзірлеуші. React және TypeScript жобалары, дағдылары және тәжірибесі.",
         fallback: {
           heading: "Нұрдәулет Орынбасаров",
           intro:
-            "Астана, Қазақстандағы frontend әзірлеушісі. Мен React, TypeScript, Next.js, TanStack, Tailwind CSS және Vite арқылы заманауи веб-қосымшалар жасаймын.",
+            "Астана, Қазақстандағы AI әзірлеуші. Мен React, TypeScript, Next.js, TanStack, Tailwind CSS және Vite арқылы заманауи веб-қосымшалар жасаймын.",
           links: [
             ["GitHub", PROFILE_LINKS.github],
             ["LinkedIn", PROFILE_LINKS.linkedin],
@@ -150,21 +152,21 @@ const PAGES = [
             {
               heading: "Қазіргі жұмыс",
               items: [
-                "ЖШС Digital Bridge компаниясында Middle Frontend әзірлеушісі",
+                "ЖШС Digital Bridge компаниясында AI әзірлеуші",
                 "Astana IT University Software Engineering түлегі",
               ],
             },
           ],
         },
-        title: "Нұрдәулет Орынбасаров | Frontend әзірлеушісі",
+        title: "Нұрдәулет Орынбасаров | AI әзірлеуші",
       },
       ru: {
         description:
-          "Нурдаулет Орынбасаров - frontend разработчик из Астаны, Казахстан. Портфолио Нурдаулета Орынбасарова с проектами, навыками и опытом разработки на React и TypeScript.",
+          "Нурдаулет Орынбасаров - AI-разработчик из Астаны, Казахстан. Портфолио Нурдаулета Орынбасарова с проектами, навыками и опытом разработки на React и TypeScript.",
         fallback: {
           heading: "Нурдаулет Орынбасаров",
           intro:
-            "Frontend разработчик из Астаны, Казахстан. Я создаю современные веб-приложения на React, TypeScript, Next.js, TanStack, Tailwind CSS и Vite.",
+            "AI-разработчик из Астаны, Казахстан. Я создаю современные веб-приложения на React, TypeScript, Next.js, TanStack, Tailwind CSS и Vite.",
           links: [
             ["GitHub", PROFILE_LINKS.github],
             ["LinkedIn", PROFILE_LINKS.linkedin],
@@ -186,13 +188,13 @@ const PAGES = [
             {
               heading: "Текущая роль",
               items: [
-                "Middle Frontend Developer в ТОО Digital Bridge",
+                "AI-разработчик в ТОО Digital Bridge",
                 "Выпускник Software Engineering в Astana IT University",
               ],
             },
           ],
         },
-        title: "Нурдаулет Орынбасаров | Frontend разработчик",
+        title: "Нурдаулет Орынбасаров | AI-разработчик",
       },
     },
   },
@@ -210,14 +212,18 @@ const PAGES = [
             "Technologies and tools Nurdaulet Orynbassarov uses to build modern frontend applications.",
           sections: [
             {
+              heading: "AI",
+              items: ["Claude"],
+            },
+            {
               heading: "Frontend",
               items: [
-                "React",
                 "TypeScript",
+                "React",
                 "Next.js",
                 "TanStack Router",
                 "React Query",
-                "Vite",
+                "Zod",
               ],
             },
             {
@@ -225,7 +231,9 @@ const PAGES = [
               items: [
                 "Tailwind CSS",
                 "shadcn/ui",
+                "React Bits",
                 "Motion",
+                "Vite",
                 "Docker",
                 "Vercel",
               ],
@@ -243,14 +251,18 @@ const PAGES = [
             "Нұрдәулет Орынбасаров заманауи frontend қосымшаларын жасау үшін қолданатын технологиялар мен құралдар.",
           sections: [
             {
+              heading: "AI",
+              items: ["Claude"],
+            },
+            {
               heading: "Frontend",
               items: [
-                "React",
                 "TypeScript",
+                "React",
                 "Next.js",
                 "TanStack Router",
                 "React Query",
-                "Vite",
+                "Zod",
               ],
             },
             {
@@ -258,7 +270,9 @@ const PAGES = [
               items: [
                 "Tailwind CSS",
                 "shadcn/ui",
+                "React Bits",
                 "Motion",
+                "Vite",
                 "Docker",
                 "Vercel",
               ],
@@ -276,14 +290,18 @@ const PAGES = [
             "Технологии и инструменты, которые Нурдаулет Орынбасаров использует для создания современных frontend приложений.",
           sections: [
             {
+              heading: "AI",
+              items: ["Claude"],
+            },
+            {
               heading: "Frontend",
               items: [
-                "React",
                 "TypeScript",
+                "React",
                 "Next.js",
                 "TanStack Router",
                 "React Query",
-                "Vite",
+                "Zod",
               ],
             },
             {
@@ -291,7 +309,9 @@ const PAGES = [
               items: [
                 "Tailwind CSS",
                 "shadcn/ui",
+                "React Bits",
                 "Motion",
+                "Vite",
                 "Docker",
                 "Vercel",
               ],
@@ -313,13 +333,14 @@ const PAGES = [
         fallback: {
           heading: "Experience - Nurdaulet Orynbassarov",
           intro:
-            "Professional frontend development experience for Nurdaulet Orynbassarov.",
+            "Professional software development experience for Nurdaulet Orynbassarov.",
           sections: [
             {
               heading: "LLP Digital Bridge",
               items: [
-                "Middle Frontend Developer, Astana, Kazakhstan",
+                "AI Developer, Astana, Kazakhstan",
                 "Sep 2025 - Present",
+                "Coding and developing new projects with AI tools such as Claude. I work the same way on side projects, like the ones on the Projects page.",
                 "Developing a state-mandated school nutrition control system with React, Vite, TanStack Router, Zod, and React Query.",
               ],
             },
@@ -341,13 +362,14 @@ const PAGES = [
         fallback: {
           heading: "Тәжірибе - Нұрдәулет Орынбасаров",
           intro:
-            "Нұрдәулет Орынбасаровтың frontend әзірлеу саласындағы кәсіби тәжірибесі.",
+            "Нұрдәулет Орынбасаровтың бағдарламалық жасақтама әзірлеу саласындағы кәсіби тәжірибесі.",
           sections: [
             {
               heading: "ЖШС Digital Bridge",
               items: [
-                "Middle Frontend әзірлеушісі, Астана, Қазақстан",
+                "AI әзірлеуші, Астана, Қазақстан",
                 "Қыркүйек 2025 - қазіргі уақытқа дейін",
+                "Claude сияқты AI құралдарының көмегімен жаңа жобаларды жазып, дамытамын. «Жобалар» бетіндегідей жеке жобаларымда да осылай жұмыс істеймін.",
                 "React, Vite, TanStack Router, Zod және React Query қолданып мектеп тамақтануын бақылау жүйесін әзірлеу.",
               ],
             },
@@ -369,13 +391,14 @@ const PAGES = [
         fallback: {
           heading: "Опыт - Нурдаулет Орынбасаров",
           intro:
-            "Профессиональный опыт Нурдаулета Орынбасарова во frontend разработке.",
+            "Профессиональный опыт Нурдаулета Орынбасарова в разработке программного обеспечения.",
           sections: [
             {
               heading: "ТОО Digital Bridge",
               items: [
-                "Middle Frontend Developer, Астана, Казахстан",
+                "AI-разработчик, Астана, Казахстан",
                 "Сентябрь 2025 - по настоящее время",
+                "Пишу и развиваю новые проекты с помощью ИИ-инструментов, таких как Claude. Так же работаю и над личными проектами, вроде тех, что на странице «Проекты».",
                 "Разработка системы контроля школьного питания с React, Vite, TanStack Router, Zod и React Query.",
               ],
             },
@@ -416,6 +439,7 @@ const PAGES = [
             {
               heading: "Project Code",
               items: [
+                "Jan Aueni - https://github.com/ornur/alibi-jan-auen",
                 "Neo Home - https://github.com/ornur/neohome",
                 "Alibi Portfolio - https://github.com/ornur/alibi-portfolio",
                 "Creative Lab - https://github.com/ornur/creative-lab",
@@ -445,6 +469,7 @@ const PAGES = [
             {
               heading: "Жоба кодтары",
               items: [
+                "Jan Aueni - https://github.com/ornur/alibi-jan-auen",
                 "Neo Home - https://github.com/ornur/neohome",
                 "Alibi Portfolio - https://github.com/ornur/alibi-portfolio",
                 "Creative Lab - https://github.com/ornur/creative-lab",
@@ -474,6 +499,7 @@ const PAGES = [
             {
               heading: "Код проектов",
               items: [
+                "Jan Aueni - https://github.com/ornur/alibi-jan-auen",
                 "Neo Home - https://github.com/ornur/neohome",
                 "Alibi Portfolio - https://github.com/ornur/alibi-portfolio",
                 "Creative Lab - https://github.com/ornur/creative-lab",
@@ -706,7 +732,7 @@ const template = readFileSync(resolve(distDir, "index.html"), "utf-8");
 if (!META_RE.test(template)) {
   console.warn(
     "[prerender] WARNING: sentinel comments not found in dist/index.html.\n" +
-      "            Make sure the vitePluginSeoSentinels plugin is in vite.config.ts.\n" +
+      "            Make sure index.html still has the seo:start and seo:end comments.\n" +
       "            Skipping per-route HTML generation.",
   );
   process.exit(0);

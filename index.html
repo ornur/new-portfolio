@@ -9,24 +9,37 @@
       content="MDnr5q2hgsbTIC3o2DCY9cdQPiGiyX4o9Q5sxW3sTSw"
     />
 
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Set the theme before first paint so the page never flashes light. -->
+    <script>
+      try {
+        document.documentElement.classList.toggle(
+          "dark",
+          localStorage.getItem("theme") !== "light",
+        );
+      } catch {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
     <!-- seo:start -->
-    <title>Nurdaulet Orynbassarov | Middle Frontend Developer</title>
+    <title>Nurdaulet Orynbassarov | AI Developer</title>
     <meta
       name="description"
-      content="Nurdaulet Orynbassarov is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications."
+      content="Nurdaulet Orynbassarov is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.nurda.dev/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.nurda.dev" />
-    <meta
-      property="og:title"
-      content="Nurdaulet Orynbassarov | Middle Frontend Developer"
-    />
+    <meta property="og:title" content="Nurdaulet Orynbassarov | AI Developer" />
     <meta
       property="og:description"
-      content="Nurdaulet Orynbassarov is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications."
+      content="Nurdaulet Orynbassarov is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript."
     />
     <meta
       property="og:image"
@@ -37,11 +50,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Nurdaulet Orynbassarov | Middle Frontend Developer"
+      content="Nurdaulet Orynbassarov | AI Developer"
     />
     <meta
       name="twitter:description"
-      content="Nurdaulet Orynbassarov is a middle frontend developer in Astana, Kazakhstan, building React, TypeScript, and modern web applications."
+      content="Nurdaulet Orynbassarov is an AI developer in Astana, Kazakhstan, building modern web applications with React and TypeScript."
     />
     <meta
       name="twitter:image"
