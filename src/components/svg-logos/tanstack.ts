@@ -1,4 +1,5 @@
 export const tanstackSvg = `<svg
+    fill="currentColor"
     height="1em"
     viewBox="0 0 663 660"
     width="1em"

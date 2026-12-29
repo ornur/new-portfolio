@@ -1,30 +1,30 @@
-import { useScroll } from "motion/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import * as motion from "motion/react-m";
-import { useRef } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 
+import TechText from "@/components/react-bits/TechText";
 import { ScrollDownText } from "@/components/ui/ScrollDownText";
-import { transitionStore } from "@/features/loader/TransitionStore";
-import getTechLogos from "@/features/tech-stack/logos";
+import { TECH_LOGOS } from "@/features/tech-stack/logos";
 import { LogoSlide } from "@/features/tech-stack/LogoSlide";
-import { useCanRender3dSvg } from "@/hooks/useCanRender3dSvg";
-import { useIsMobile } from "@/hooks/useIsMobile";
+import { useBackgroundScale } from "@/hooks/useBackgroundScale";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import { useScrollRestore } from "@/hooks/useScrollRestore";
 import { useSEO } from "@/hooks/useSEO";
+import { useTheme } from "@/hooks/useTheme";
+
+import { ACCENT } from "./accentColors";
+
+const GhostFibers = lazy(() => import("@/components/react-bits/GhostFibers"));
 
 export function TechStackPage() {
   const outerRef = useRef<HTMLDivElement>(null);
+  const [isIntroCovered, setIsIntroCovered] = useState(false);
 
   const t = useTranslations("TechStack");
-  const { isLoading, isMobile } = useIsMobile();
-  const effectiveIsMobile = isLoading || isMobile;
-  const canRender3dSvg = useCanRender3dSvg(effectiveIsMobile);
-  const techLogos = getTechLogos(
-    effectiveIsMobile,
-    canRender3dSvg,
-    transitionStore.markSvgReady,
-  );
-  const useMobile3dProfile = effectiveIsMobile && canRender3dSvg;
+  const theme = useTheme();
+  const isMobile = useIsMobile();
+  const backgroundScale = useBackgroundScale(0.8);
   useScrollRestore("/tech-stack");
   useSEO({
     description: t("seo.description"),
@@ -36,32 +36,59 @@ export function TechStackPage() {
     target: outerRef,
   });
 
+  // The first logo fills the screen by the end of its share of the scroll
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setIsIntroCovered(value >= 1 / TECH_LOGOS.length);
+  });
+
   return (
     <div
       ref={outerRef}
-      style={{
-        height: `calc(${techLogos.length * (effectiveIsMobile ? 750 : 2000)}px)`,
-      }}
+      style={{ height: `${TECH_LOGOS.length * (isMobile ? 700 : 1100)}px` }}
     >
+      <h1 className="sr-only">{t("title")}</h1>
       <ScrollDownText />
       <motion.div
         className="scroll-progress-indicator scroll-progress-indicator--difference"
-        id="scroll-indicator"
         style={{
           scaleX: scrollYProgress,
         }}
       />
-      <div className="sticky top-0 h-screen overflow-hidden">
-        {techLogos.map((logo, i) => (
+      <div className="sticky top-0 isolate h-screen overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Suspense fallback={null}>
+            <GhostFibers
+              brightness={0.8}
+              className="size-full"
+              dpr={backgroundScale}
+              glowColor={ACCENT[theme]}
+              lightMode={theme === "light"}
+              lineColor={ACCENT[theme]}
+              paused={isIntroCovered}
+            />
+          </Suspense>
+        </div>
+        <div
+          aria-hidden
+          className="absolute inset-0 m-auto h-40 w-[min(92vw,60rem)]"
+        >
+          <TechText
+            accentColor={ACCENT[theme]}
+            fontSize={96}
+            intro="assemble"
+            labels={false}
+            sweep={!isIntroCovered}
+            text={t("title")}
+          />
+        </div>
+        {TECH_LOGOS.map((logo, i) => (
           <LogoSlide
-            deferInactiveLogo={useMobile3dProfile}
             index={i}
             key={logo.title}
             logo={logo}
-            logoCount={techLogos.length}
-            logoSize={effectiveIsMobile ? "30vh" : "65vh"}
-            renderPaddingRatio={useMobile3dProfile ? 0.08 : 0.75}
+            logoCount={TECH_LOGOS.length}
             scrollYProgress={scrollYProgress}
+            startWidth={isMobile ? 72 : 42}
           />
         ))}
       </div>

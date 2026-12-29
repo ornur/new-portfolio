@@ -1,64 +1,43 @@
-"use client";
-import { useLayoutEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+type Theme = "dark" | "light";
+
+const STORAGE_KEY = "theme";
+const listeners = new Set<() => void>();
+
+let theme: Theme = readStoredTheme();
+applyTheme();
+
+export function toggleTheme() {
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Storage can be blocked; the theme still applies for this visit.
+  }
+  listeners.forEach((listener) => listener());
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    return (localStorage.getItem("theme") as "dark" | "light") ?? "dark";
-  });
+  return useSyncExternalStore(subscribe, () => theme);
+}
 
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+function applyTheme() {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}
 
-  useLayoutEffect(() => {
-    // Listen for theme changes using MutationObserver
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "class"
-        ) {
-          const isDark = document.documentElement.classList.contains("dark");
-          setTheme(isDark ? "dark" : "light");
-        }
-      });
-    });
+function readStoredTheme(): Theme {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
 
-    observer.observe(document.documentElement, {
-      attributeFilter: ["class"],
-      attributes: true,
-    });
-
-    // Also listen for custom theme change events
-    const handleThemeChange = () => {
-      const isDark = document.documentElement.classList.contains("dark");
-      setTheme(isDark ? "dark" : "light");
-    };
-
-    window.addEventListener("themechange", handleThemeChange);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("themechange", handleThemeChange);
-    };
-  }, []);
-
-  const toggleTheme = (value?: "dark" | "light") => {
-    const currentTheme = document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-    const newTheme = value ?? (currentTheme === "dark" ? "light" : "dark");
-
-    setTheme(newTheme);
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
-    localStorage.setItem("theme", newTheme);
-
-    // Dispatch custom event asynchronously to avoid render conflicts
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("themechange"));
-    }, 0);
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
   };
-
-  return { theme, toggleTheme };
 }

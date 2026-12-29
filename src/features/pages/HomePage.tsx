@@ -1,14 +1,37 @@
+import { lazy, Suspense } from "react";
 import { FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa6";
 import { useTranslations } from "use-intl";
 
-import { GridPattern } from "@/components/backgrounds/GridPattern";
+import TechText from "@/components/react-bits/TechText";
 import { BoxReveal } from "@/components/ui/BoxReveal";
+import { useBackgroundScale } from "@/hooks/useBackgroundScale";
 import { useSEO } from "@/hooks/useSEO";
 import { useTheme } from "@/hooks/useTheme";
-import { cn } from "@/lib/utils";
+
+import { ACCENT } from "./accentColors";
+
+const GradientASCII = lazy(
+  () => import("@/components/react-bits/GradientASCII"),
+);
+
+const ASCII_COLORS = {
+  dark: ["#1c2000", "#8a9a1c", ACCENT.dark],
+  light: ["#dfe6a0", "#8a9a1c", ACCENT.light],
+};
+
+const SOCIAL_LINKS = [
+  { href: "https://github.com/ornur", Icon: FaGithub, label: "GitHub" },
+  { href: "https://t.me/nurda_oryn", Icon: FaTelegram, label: "Telegram" },
+  {
+    href: "https://www.linkedin.com/in/ornur/",
+    Icon: FaLinkedin,
+    label: "LinkedIn",
+  },
+];
 
 export function HomePage() {
-  const { theme } = useTheme();
+  const theme = useTheme();
+  const backgroundScale = useBackgroundScale(2);
   const t = useTranslations("Home");
 
   useSEO({
@@ -17,84 +40,61 @@ export function HomePage() {
   });
 
   return (
-    <div className="relative flex h-screen w-screen flex-col items-center justify-center overflow-hidden">
-      <div className="flex flex-col items-center text-center">
-        {/* Image */}
-        <BoxReveal
-          boxColor={theme === "dark" ? "var(--neon)" : "var(--foreground)"}
-          duration={0.5}
-        >
-          <img
-            alt="me"
-            className="mx-auto mb-6 aspect-square rounded-full object-cover"
-            fetchPriority="high"
-            height={300}
-            loading="eager"
-            src="/me.webp"
-            width={300}
-          />
-        </BoxReveal>
-        {/* Name */}
-        <BoxReveal
-          boxColor={theme === "dark" ? "var(--neon)" : "var(--foreground)"}
-          duration={0.5}
-        >
-          <h1 className="text-center text-4xl font-bold">{t("name")}</h1>
-        </BoxReveal>
-        {/* Profession */}
-        <BoxReveal
-          boxColor={theme === "dark" ? "var(--neon)" : "var(--foreground)"}
-          duration={0.5}
-        >
-          <h2 className="text-lg font-medium">{t("profession")}</h2>
-        </BoxReveal>
+    <div className="relative isolate flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-4 pt-4 pb-24 text-center">
+      <BoxReveal>
+        <img
+          alt="Nurdaulet Orynbassarov"
+          className="mb-6 aspect-square shrink-0 rounded-full object-cover"
+          fetchPriority="high"
+          height={300}
+          src="/me.webp"
+          width={300}
+        />
+      </BoxReveal>
+      <h1 className="sr-only">{t("name")}</h1>
+      <div aria-hidden className="h-24 w-full max-w-2xl md:h-28">
+        <TechText
+          accentColor={ACCENT[theme]}
+          fontSize={64}
+          intro="assemble"
+          labels={false}
+          text={t("name")}
+        />
       </div>
-      <BoxReveal
-        boxColor={theme === "dark" ? "var(--neon)" : "var(--foreground)"}
-        duration={0.5}
-      >
-        <ul className="mt-2 flex gap-2">
-          <li>
-            <a
-              aria-label="Github Account"
-              href={"https://github.com/ornur"}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <FaGithub className="size-7 md:size-8" />
-            </a>
-          </li>
-          <li>
-            <a
-              aria-label="Telegram Profile"
-              href={"https://t.me/nurda_oryn"}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <FaTelegram className="size-7 md:size-8" />
-            </a>
-          </li>
-          <li>
-            <a
-              aria-label="LinkedIn Profile"
-              href={"https://www.linkedin.com/in/ornur/"}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <FaLinkedin className="size-7 md:size-8" />
-            </a>
-          </li>
+      <BoxReveal>
+        <p className="text-lg font-medium">{t("profession")}</p>
+      </BoxReveal>
+      <BoxReveal>
+        <ul className="mt-3 flex gap-1">
+          {SOCIAL_LINKS.map(({ href, Icon, label }) => (
+            <li key={href}>
+              <a
+                aria-label={label}
+                className="hover:text-background hover:bg-highlight focus-visible:ring-highlight grid size-12 place-items-center rounded-full transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset"
+                href={href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon aria-hidden className="size-7" />
+              </a>
+            </li>
+          ))}
         </ul>
       </BoxReveal>
-      <GridPattern
-        className={cn(
-          "mask-[radial-gradient(500px_circle_at_center,white,transparent)]",
-          "inset-x-0 inset-y-[-30%] -z-50 h-[200%] skew-y-12 lg:inset-y-[-30%] xl:inset-y-[-50%]",
-        )}
-        duration={2}
-        maxOpacity={1}
-        numSquares={30}
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <Suspense fallback={null}>
+          <GradientASCII
+            cellSize={18}
+            characters="01<>/{}[]=+*AI"
+            colors={ASCII_COLORS[theme]}
+            dpr={backgroundScale}
+            fontFamily="Space Mono"
+            gradientOpacity={0.35}
+            lightMode={theme === "light"}
+            shape="horizon"
+          />
+        </Suspense>
+      </div>
     </div>
   );
 }

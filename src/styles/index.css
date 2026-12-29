@@ -9,6 +9,9 @@
   --foreground: oklch(0.145 0 0);
   --neon: oklch(0.9295 0.2025 115.99);
   --neon-foreground: oklch(0.6885 0.0037 247.88);
+  /* Solid accent surface: ink on light, neon on dark */
+  --highlight: var(--foreground);
+  --folder-back: var(--neon);
   --card: oklch(96.5% 0.005 105);
   --card-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
@@ -48,6 +51,8 @@
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(96.5% 0.005 105);
+  --highlight: var(--neon);
+  --folder-back: var(--neon-foreground);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(96.5% 0.005 105);
   --primary: oklch(0.922 0 0);
@@ -92,6 +97,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);

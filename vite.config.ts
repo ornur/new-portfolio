@@ -23,10 +23,6 @@ export default defineConfig({
               name: "motion",
               test: /[\\/]node_modules[\\/](motion\/react)[\\/]/,
             },
-            {
-              name: "3dsvg",
-              test: /[\\/]node_modules[\\/](3dsvg)[\\/]/,
-            },
           ],
         },
       },
@@ -34,6 +30,8 @@ export default defineConfig({
   },
   fmt: {
     ignorePatterns: [
+      ".agents",
+      ".claude",
       "build",
       "coverage",
       "node_modules",
@@ -57,6 +55,8 @@ export default defineConfig({
       "node_modules/*",
       "!node_modules/mylibrary/",
       "routeTree.gen.ts",
+      // Copied from React Bits and kept as published
+      "src/components/react-bits/",
       "dist/",
       ".tanstack",
       ".vscode",
@@ -283,9 +283,6 @@ export default defineConfig({
       ],
       "react-hooks/rules-of-hooks": "error",
     },
-  },
-  optimizeDeps: {
-    include: ["3dsvg"],
   },
   plugins: [tanstackRouter(), tailwindcss(), react()],
   publicDir: "public",

@@ -1,39 +1,43 @@
 import { lazy, Suspense } from "react";
-import { useTranslations } from "use-intl/react";
+import { useTranslations } from "use-intl";
 
-import { ProjectsCarousel } from "@/features/projects/carousel";
+import { ProjectsCarousel } from "@/features/projects/ProjectsCarousel";
+import { useBackgroundScale } from "@/hooks/useBackgroundScale";
 import { useSEO } from "@/hooks/useSEO";
 import { useTheme } from "@/hooks/useTheme";
 
-const Ferrofluid = lazy(() => import("@/components/backgrounds/Ferrofluid"));
+import { ACCENT } from "./accentColors";
+
+const Scanner = lazy(() => import("@/components/react-bits/Scanner"));
+
+const SCANNER_COLORS = {
+  dark: { color1: ACCENT.dark, color2: "#8a9a1c", color3: "#ffffff" },
+  light: { color1: ACCENT.light, color2: "#6b7a00", color3: "#000000" },
+};
 
 export function ProjectsPage() {
-  const { theme } = useTheme();
+  const theme = useTheme();
+  const backgroundScale = useBackgroundScale(1.6);
   const t = useTranslations("Projects");
-  const colors = theme === "dark" ? ["#e2f72e"] : ["#ffffff"];
 
   useSEO({
     description: t("seo.description"),
     title: t("seo.title"),
   });
+
   return (
-    <div className="relative h-screen w-full">
-      <Suspense fallback={null}>
-        <Ferrofluid
-          colors={colors}
-          flowDirection="up"
-          fluidity={0.12}
-          glow={3}
-          mouseInteraction={false}
-          opacity={1}
-          rimWidth={0.2}
-          scale={1.0}
-          sharpness={3.5}
-          shimmer={1.2}
-          speed={0.2}
-          turbulence={0.01}
-        />
-      </Suspense>
+    <div className="relative h-dvh w-full overflow-hidden">
+      <h1 className="sr-only">{t("title")}</h1>
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Suspense fallback={null}>
+          <Scanner
+            brightness={0.7}
+            dpr={backgroundScale}
+            lightMode={theme === "light"}
+            {...SCANNER_COLORS[theme]}
+          />
+        </Suspense>
+      </div>
       <ProjectsCarousel />
     </div>
   );

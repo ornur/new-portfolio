@@ -2,8 +2,6 @@ import { AnimatePresence, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect } from "react";
 
-import { useTheme } from "@/hooks/useTheme";
-
 import * as constants from "./constants";
 import { Phase, useTransitionStore } from "./TransitionStore";
 
@@ -14,7 +12,6 @@ const clipVariants = {
 
 export default function ScreenTransition() {
   const { isActive, phase } = useTransitionStore();
-  const { theme } = useTheme();
 
   useEffect(() => {
     const entry = constants.PHASE_SCHEDULE[phase];
@@ -76,19 +73,19 @@ export default function ScreenTransition() {
                   ))}
                 </defs>
                 <path
+                  className="fill-neon dark:fill-background"
                   clipPath="url(#clip-n-left)"
                   d={constants.PATHS.left}
-                  fill={theme === "dark" ? "var(--background)" : "var(--neon)"}
                 />
                 <path
+                  className="fill-neon dark:fill-background"
                   clipPath="url(#clip-n-middle)"
                   d={constants.PATHS.middle}
-                  fill={theme === "dark" ? "var(--background)" : "var(--neon)"}
                 />
                 <path
+                  className="fill-neon dark:fill-background"
                   clipPath="url(#clip-n-right)"
                   d={constants.PATHS.right}
-                  fill={theme === "dark" ? "var(--background)" : "var(--neon)"}
                 />
               </svg>
             </motion.div>

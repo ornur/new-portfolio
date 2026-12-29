@@ -1,38 +1,18 @@
-import { useAnimation } from "motion/react";
 import * as motion from "motion/react-m";
 
-interface BoxRevealProps {
-  boxColor?: string;
-  children: React.ReactNode;
-  duration?: number;
-  width?: "100%" | "fit-content";
-}
+const DURATION = 0.5;
 
-export const BoxReveal = ({
-  boxColor,
-  children,
-  duration,
-  width = "fit-content",
-}: BoxRevealProps) => {
-  const mainControls = useAnimation();
-  const slideControls = useAnimation();
-
+/** A solid block slides away to uncover its children as they rise into place. */
+export function BoxReveal({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      onViewportEnter={() => {
-        void slideControls.start("visible");
-        void mainControls.start("visible");
-      }}
-      onViewportLeave={() => {
-        void slideControls.start("hidden");
-        void mainControls.start("hidden");
-      }}
-      style={{ overflow: "hidden", position: "relative", width }}
+      className="relative w-fit overflow-hidden"
+      initial="hidden"
+      viewport={{ once: true }}
+      whileInView="visible"
     >
       <motion.div
-        animate={mainControls}
-        initial="hidden"
-        transition={{ delay: 0.25, duration: duration ? duration : 0.5 }}
+        transition={{ delay: 0.25, duration: DURATION }}
         variants={{
           hidden: { opacity: 0, y: 75 },
           visible: { opacity: 1, y: 0 },
@@ -40,25 +20,15 @@ export const BoxReveal = ({
       >
         {children}
       </motion.div>
-
       <motion.div
-        animate={slideControls}
-        initial="hidden"
-        style={{
-          background: boxColor ? boxColor : "#5046e6",
-          bottom: 4,
-          left: 0,
-          position: "absolute",
-          right: 0,
-          top: 4,
-          zIndex: 20,
-        }}
-        transition={{ duration: duration ? duration : 0.5, ease: "easeIn" }}
+        aria-hidden
+        className="bg-highlight pointer-events-none absolute inset-x-0 inset-y-1 z-20"
+        transition={{ duration: DURATION, ease: "easeIn" }}
         variants={{
-          hidden: { left: 0 },
-          visible: { left: "100%" },
+          hidden: { x: "0%" },
+          visible: { x: "101%" },
         }}
       />
     </motion.div>
   );
-};
+}

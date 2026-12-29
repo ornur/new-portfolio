@@ -1,45 +1,45 @@
-import {
-  createLink,
-  type LinkComponent,
-  useNavigate,
-} from "@tanstack/react-router";
-import { forwardRef } from "react";
+import { createLink, useNavigate } from "@tanstack/react-router";
 
-import { stripLocaleFromPath } from "@/i18n/localePaths";
+import { transitionStore } from "@/features/loader/TransitionStore";
+import { useSelectionHaptic } from "@/hooks/useSelectionHaptic";
 
-import { transitionStore } from "../../features/loader/TransitionStore";
+function BasicLink({ href, onClick, ...props }: React.ComponentProps<"a">) {
+  const navigate = useNavigate();
+  const triggerHaptic = useSelectionHaptic();
 
-type BasicLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
-  disabled?: boolean;
-  href: string;
-};
-
-const BasicLinkComponent = forwardRef<HTMLAnchorElement, BasicLinkProps>(
-  (props, ref) => {
-    const { disabled, href, ...rest } = props;
-    const navigate = useNavigate();
-
-    const handleClick = async (event: React.MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
-      if (disabled) return;
-      transitionStore.begin();
-      // Wait for the draw animation to finish before changing the URL
+  const navigateWithTransition = async (to: string) => {
+    transitionStore.begin();
+    try {
       await transitionStore.awaitDrawComplete();
-      // Navigate — TanStack Router resolves when all loaders are done
-      await navigate({ to: href });
-      if (stripLocaleFromPath(href) === "/tech-stack") {
-        await transitionStore.awaitSvgReady();
-        await new Promise((resolve) => window.setTimeout(resolve, 500));
-      }
+      await navigate({ to });
+    } finally {
       transitionStore.startScaling();
-    };
+    }
+  };
 
-    return <a ref={ref} {...rest} onClick={handleClick} role="link" />;
-  },
-);
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    triggerHaptic();
+    const opensElsewhere =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-const CreatedLinkComponent = createLink(BasicLinkComponent);
+    if (!href || opensElsewhere || prefersReducedMotion) {
+      onClick?.(event);
+      return;
+    }
 
-export const WaitLink: LinkComponent<typeof BasicLinkComponent> = (props) => {
-  return <CreatedLinkComponent preload={"intent"} {...props} />;
-};
+    event.preventDefault();
+    if (href === window.location.pathname || transitionStore.isActive) return;
+    void navigateWithTransition(href);
+  };
+
+  return (
+    <a href={href} {...props} onClick={handleClick}>
+      {props.children}
+    </a>
+  );
+}
+
+export const WaitLink = createLink(BasicLink);

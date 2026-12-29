@@ -13,6 +13,10 @@ export const scrollStore = {
   set: (route: string, y: number) => {
     const all = getAll();
     all[route] = y;
-    sessionStorage.setItem(KEY, JSON.stringify(all));
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(all));
+    } catch {
+      // Storage can be blocked; positions just aren't kept.
+    }
   },
 };
